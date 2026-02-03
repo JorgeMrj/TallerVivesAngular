@@ -1,0 +1,98 @@
+/* Estilos mejorados para el navbar - Tema Rosita 💝 */
+
+.navbar {
+  background: linear-gradient(
+    135deg,
+    rgba(252, 231, 243, 0.98),
+    rgba(251, 207, 232, 0.98)
+  ) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(236, 72, 153, 0.2);
+  box-shadow: 0 4px 20px rgba(236, 72, 153, 0.15);
+  transition: all 0.3s ease;
+}
+
+.navbar:hover {
+  box-shadow: 0 8px 30px rgba(236, 72, 153, 0.25);
+}
+
+.btn-ghost {
+  transition: all 0.3s ease;
+}
+
+.btn-ghost:hover {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(244, 114, 182, 0.1)) !important;
+  transform: scale(1.05);
+}
+
+.dropdown-content {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98),
+    rgba(252, 231, 243, 0.98)
+  ) !important;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(236, 72, 153, 0.2);
+  box-shadow: 0 10px 40px rgba(236, 72, 153, 0.3);
+}
+
+.menu li a {
+  transition: all 0.2s ease;
+  border-radius: 8px;
+}
+
+.menu li a:hover {
+  background: linear-gradient(135deg, #ec4899, #f472b6) !important;
+  color: white !important;
+  transform: translateX(5px);
+}
+
+.menu li a.active {
+  background: linear-gradient(135deg, #ec4899, #f472b6) !important;
+  color: white !important;
+  font-weight: bold;
+}
+
+/* Logo animado */
+img {
+  filter: drop-shadow(0 4px 8px rgba(236, 72, 153, 0.3));
+  transition: all 0.3s ease;
+}
+
+img:hover {
+  filter: drop-shadow(0 6px 12px rgba(236, 72, 153, 0.5));
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Texto del navbar */
+.text-xl {
+  background: linear-gradient(135deg, #ec4899, #f472b6, #fb7185);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.text-xl:hover {
+  transform: scale(1.05);
+}
+
+/* Tema switcher mejorado */
+.swap {
+  transition: all 0.3s ease;
+}
+
+.swap:hover {
+  transform: scale(1.1) rotate(10deg);
+}
+
+.swap svg {
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 2px 4px rgba(236, 72, 153, 0.3));
+}
+
+.swap:hover svg {
+  filter: drop-shadow(0 4px 8px rgba(236, 72, 153, 0.5));
+}

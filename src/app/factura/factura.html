@@ -1,0 +1,530 @@
+<div class="min-h-screen py-8 px-4 animate-fade-in">
+  <div class="max-w-7xl mx-auto">
+    <!-- Encabezado mejorado -->
+    <div class="text-center mb-12 animate-scale-in">
+      <div class="inline-block mb-4 animate-float">
+        <div class="text-8xl drop-shadow-lg">💝</div>
+      </div>
+      <h1
+        class="text-5xl font-black mb-4 bg-gradient-to-r from-pink-500 via-pink-400 to-pink-600 bg-clip-text text-transparent drop-shadow-sm"
+      >
+        Nueva Factura - Taller Vives
+      </h1>
+      <p class="text-pink-700 text-lg font-medium">
+        Completa todos los datos con amor y cuidado ✨
+      </p>
+      <div class="mt-4 flex justify-center gap-2">
+        <span
+          class="inline-block w-20 h-1 bg-gradient-to-r from-transparent via-pink-400 to-transparent rounded-full"
+        ></span>
+        <span class="inline-block w-2 h-2 bg-pink-400 rounded-full animate-pulse-soft"></span>
+        <span
+          class="inline-block w-20 h-1 bg-gradient-to-r from-transparent via-pink-400 to-transparent rounded-full"
+        ></span>
+      </div>
+    </div>
+
+    <form [formGroup]="facturaForm" (ngSubmit)="onSubmit()">
+      <!-- Card Principal: Datos de Factura -->
+      <div class="card bg-base-100 shadow-pink-lg mb-8 shine-effect animate-slide-in">
+        <div class="card-body">
+          <h2 class="card-title text-3xl mb-6 flex items-center gap-3">
+            <span class="text-5xl animate-pulse-soft">📄</span>
+            <span>Datos de Factura</span>
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Número de Factura -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">✨ Número de Factura *</span>
+              </label>
+              <input
+                type="text"
+                formControlName="numFactura"
+                placeholder="FAC-2024-001"
+                class="input input-bordered input-primary focus:input-primary focus:scale-105 transition-all"
+                [class.input-error]="isFieldInvalid('numFactura')"
+              />
+              <label class="label" *ngIf="isFieldInvalid('numFactura')">
+                <span class="label-text-alt text-error animate-pulse">{{
+                  getErrorMessage('numFactura')
+                }}</span>
+              </label>
+            </div>
+
+            <!-- Fecha -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">📅 Fecha *</span>
+              </label>
+              <input
+                type="date"
+                formControlName="fecha"
+                class="input input-bordered input-primary focus:input-primary focus:scale-105 transition-all"
+                [class.input-error]="isFieldInvalid('fecha')"
+              />
+              <label class="label" *ngIf="isFieldInvalid('fecha')">
+                <span class="label-text-alt text-error animate-pulse">{{
+                  getErrorMessage('fecha')
+                }}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Datos del Cliente -->
+      <div class="card bg-base-100 shadow-pink-lg mb-8 shine-effect animate-slide-in">
+        <div class="card-body">
+          <h2 class="card-title text-3xl mb-6 flex items-center gap-3">
+            <span class="text-5xl animate-pulse-soft">👤</span>
+            <span>Datos del Cliente</span>
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- NIF -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">🆔 NIF/CIF *</span>
+              </label>
+              <input
+                type="text"
+                formControlName="nif"
+                placeholder="12345678A"
+                class="input input-bordered input-primary focus:input-primary focus:scale-105 transition-all"
+                [class.input-error]="isFieldInvalid('nif')"
+              />
+              <label class="label" *ngIf="isFieldInvalid('nif')">
+                <span class="label-text-alt text-error animate-pulse">{{
+                  getErrorMessage('nif')
+                }}</span>
+              </label>
+            </div>
+
+            <!-- Nombre -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">💖 Nombre Completo *</span>
+              </label>
+              <input
+                type="text"
+                formControlName="nombre"
+                placeholder="Juan Pérez García"
+                class="input input-bordered input-primary focus:input-primary focus:scale-105 transition-all"
+                [class.input-error]="isFieldInvalid('nombre')"
+              />
+              <label class="label" *ngIf="isFieldInvalid('nombre')">
+                <span class="label-text-alt text-error animate-pulse">{{
+                  getErrorMessage('nombre')
+                }}</span>
+              </label>
+            </div>
+
+            <!-- Dirección -->
+            <div class="form-control md:col-span-2">
+              <label class="label">
+                <span class="label-text">🏠 Dirección *</span>
+              </label>
+              <input
+                type="text"
+                formControlName="direccion"
+                placeholder="Calle Principal, 123"
+                class="input input-bordered input-primary focus:input-primary focus:scale-105 transition-all"
+                [class.input-error]="isFieldInvalid('direccion')"
+              />
+              <label class="label" *ngIf="isFieldInvalid('direccion')">
+                <span class="label-text-alt text-error animate-pulse">{{
+                  getErrorMessage('direccion')
+                }}</span>
+              </label>
+            </div>
+
+            <!-- Email -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">📧 Email *</span>
+              </label>
+              <input
+                type="email"
+                formControlName="email"
+                placeholder="correo@ejemplo.com"
+                class="input input-bordered input-primary focus:input-primary focus:scale-105 transition-all"
+                [class.input-error]="isFieldInvalid('email')"
+              />
+              <label class="label" *ngIf="isFieldInvalid('email')">
+                <span class="label-text-alt text-error animate-pulse">{{
+                  getErrorMessage('email')
+                }}</span>
+              </label>
+            </div>
+
+            <!-- Teléfono -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">📞 Teléfono *</span>
+              </label>
+              <input
+                type="tel"
+                formControlName="telefono"
+                placeholder="666777888"
+                class="input input-bordered input-primary focus:input-primary focus:scale-105 transition-all"
+                [class.input-error]="isFieldInvalid('telefono')"
+              />
+              <label class="label" *ngIf="isFieldInvalid('telefono')">
+                <span class="label-text-alt text-error animate-pulse">{{
+                  getErrorMessage('telefono')
+                }}</span>
+              </label>
+            </div>
+
+            <!-- CP -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">📮 Código Postal *</span>
+              </label>
+              <input
+                type="text"
+                formControlName="cp"
+                placeholder="28001"
+                class="input input-bordered input-primary focus:input-primary focus:scale-105 transition-all"
+                [class.input-error]="isFieldInvalid('cp')"
+              />
+              <label class="label" *ngIf="isFieldInvalid('cp')">
+                <span class="label-text-alt text-error animate-pulse">{{
+                  getErrorMessage('cp')
+                }}</span>
+              </label>
+            </div>
+
+            <!-- Ciudad -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">🏙️ Ciudad *</span>
+              </label>
+              <input
+                type="text"
+                formControlName="ciudad"
+                placeholder="Madrid"
+                class="input input-bordered input-primary focus:input-primary focus:scale-105 transition-all"
+                [class.input-error]="isFieldInvalid('ciudad')"
+              />
+              <label class="label" *ngIf="isFieldInvalid('ciudad')">
+                <span class="label-text-alt text-error animate-pulse">{{
+                  getErrorMessage('ciudad')
+                }}</span>
+              </label>
+            </div>
+
+            <!-- Provincia -->
+            <div class="form-control md:col-span-2">
+              <label class="label">
+                <span class="label-text">🗺️ Provincia *</span>
+              </label>
+              <input
+                type="text"
+                formControlName="provincia"
+                placeholder="Madrid"
+                class="input input-bordered input-primary focus:input-primary focus:scale-105 transition-all"
+                [class.input-error]="isFieldInvalid('provincia')"
+              />
+              <label class="label" *ngIf="isFieldInvalid('provincia')">
+                <span class="label-text-alt text-error animate-pulse">{{
+                  getErrorMessage('provincia')
+                }}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Agregar Líneas -->
+      <div class="card bg-base-100 shadow-pink-lg mb-8 shine-effect animate-slide-in">
+        <div class="card-body">
+          <h2 class="card-title text-3xl mb-6 flex items-center gap-3">
+            <span class="text-5xl animate-pulse-soft">➕</span>
+            <span>Agregar Línea de Factura</span>
+          </h2>
+
+          <div [formGroup]="lineaForm" class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <!-- Cantidad -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">🔢 Cantidad *</span>
+              </label>
+              <input
+                type="number"
+                formControlName="cantidad"
+                min="1"
+                class="input input-bordered input-secondary focus:input-secondary focus:scale-105 transition-all"
+                [class.input-error]="isFieldInvalid('cantidad', lineaForm)"
+              />
+            </div>
+
+            <!-- Descripción -->
+            <div class="form-control md:col-span-2">
+              <label class="label">
+                <span class="label-text">📝 Descripción *</span>
+              </label>
+              <input
+                type="text"
+                formControlName="descripcion"
+                placeholder="Cambio de aceite"
+                class="input input-bordered input-secondary focus:input-secondary focus:scale-105 transition-all"
+                [class.input-error]="isFieldInvalid('descripcion', lineaForm)"
+              />
+            </div>
+
+            <!-- Precio Unitario -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">💰 Precio (€) *</span>
+              </label>
+              <input
+                type="number"
+                formControlName="precioUnitario"
+                min="0"
+                step="0.01"
+                class="input input-bordered input-secondary focus:input-secondary focus:scale-105 transition-all"
+                [class.input-error]="isFieldInvalid('precioUnitario', lineaForm)"
+              />
+            </div>
+
+            <!-- IVA -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">📊 IVA (%) *</span>
+              </label>
+              <select
+                formControlName="iva"
+                class="select select-bordered select-secondary focus:select-secondary focus:scale-105 transition-all"
+              >
+                <option [value]="4">4%</option>
+                <option [value]="10">10%</option>
+                <option [value]="21">21%</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card-actions justify-end mt-6">
+            <button
+              type="button"
+              class="btn btn-secondary shine-effect group"
+              [disabled]="lineaForm.invalid"
+              (click)="agregarLinea()"
+            >
+              <span class="group-hover:scale-125 transition-transform text-xl">✨</span>
+              <span>Agregar Línea</span>
+              <span class="group-hover:scale-125 transition-transform text-xl">➕</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Tabla de Líneas -->
+      <div
+        class="card bg-base-100 shadow-pink-lg mb-8 shine-effect animate-scale-in"
+        *ngIf="lineasFactura.length > 0"
+      >
+        <div class="card-body">
+          <h2 class="card-title text-3xl mb-6 flex items-center gap-3">
+            <span class="text-5xl animate-pulse-soft">📋</span>
+            <span>Líneas de Factura</span>
+          </h2>
+
+          <div class="overflow-x-auto rounded-xl">
+            <table class="table table-zebra w-full">
+              <thead>
+                <tr>
+                  <th class="text-center">#</th>
+                  <th class="text-center">Cant.</th>
+                  <th>Descripción</th>
+                  <th class="text-right">Precio Unit.</th>
+                  <th class="text-center">IVA</th>
+                  <th class="text-right">Subtotal</th>
+                  <th class="text-right">Total</th>
+                  <th class="text-center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let linea of lineasFactura; let i = index" class="hover:bg-pink-50">
+                  <td class="text-center font-bold text-pink-600">{{ linea.linea }}</td>
+                  <td class="text-center font-semibold">{{ linea.cantidad }}</td>
+                  <td class="font-medium">{{ linea.descripcion }}</td>
+                  <td class="text-right">{{ linea.precioUnitario | number: '1.2-2' }} €</td>
+                  <td class="text-center">
+                    <span class="badge badge-sm">{{ linea.iva }}%</span>
+                  </td>
+                  <td class="text-right font-medium">{{ linea.subtotal | number: '1.2-2' }} €</td>
+                  <td class="text-right font-bold text-pink-600 text-lg">
+                    {{ linea.totalConIva | number: '1.2-2' }} €
+                  </td>
+                  <td class="text-center">
+                    <button
+                      type="button"
+                      class="btn btn-error btn-sm hover:scale-110 transition-transform"
+                      (click)="eliminarLinea(i)"
+                    >
+                      🗑️
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Resumen de Totales -->
+      <div
+        class="card bg-base-100 shadow-pink-lg mb-8 shine-effect animate-scale-in"
+        *ngIf="lineasFactura.length > 0"
+      >
+        <div class="card-body">
+          <h2 class="card-title text-3xl mb-6 flex items-center gap-3">
+            <span class="text-5xl animate-pulse-soft">💰</span>
+            <span>Resumen de Totales</span>
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Base IVA 4% -->
+            <div
+              class="stats shadow-pink bg-gradient-to-br from-pink-50 to-pink-100 animate-scale-in"
+              *ngIf="base4 > 0"
+            >
+              <div class="stat">
+                <div class="stat-title text-pink-700 font-bold">Base IVA 4%</div>
+                <div class="stat-value text-3xl">{{ base4 | number: '1.2-2' }} €</div>
+                <div class="stat-desc text-pink-600 font-semibold">
+                  IVA: {{ iva4 | number: '1.2-2' }} €
+                </div>
+              </div>
+            </div>
+
+            <!-- Base IVA 10% -->
+            <div
+              class="stats shadow-pink bg-gradient-to-br from-pink-100 to-pink-200 animate-scale-in"
+              *ngIf="base10 > 0"
+            >
+              <div class="stat">
+                <div class="stat-title text-pink-700 font-bold">Base IVA 10%</div>
+                <div class="stat-value text-3xl">{{ base10 | number: '1.2-2' }} €</div>
+                <div class="stat-desc text-pink-600 font-semibold">
+                  IVA: {{ iva10 | number: '1.2-2' }} €
+                </div>
+              </div>
+            </div>
+
+            <!-- Base IVA 21% -->
+            <div
+              class="stats shadow-pink bg-gradient-to-br from-pink-200 to-pink-300 animate-scale-in"
+              *ngIf="base21 > 0"
+            >
+              <div class="stat">
+                <div class="stat-title text-pink-800 font-bold">Base IVA 21%</div>
+                <div class="stat-value text-3xl">{{ base21 | number: '1.2-2' }} €</div>
+                <div class="stat-desc text-pink-700 font-semibold">
+                  IVA: {{ iva21 | number: '1.2-2' }} €
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Total General -->
+          <div class="divider my-8"></div>
+          <div
+            class="stats shadow-pink-lg bg-gradient-to-r from-pink-400 via-pink-500 to-pink-600 text-white animate-scale-in"
+          >
+            <div class="stat text-center">
+              <div class="stat-title text-white text-2xl font-bold mb-2">💝 Total Factura 💝</div>
+              <div class="stat-value text-6xl font-black drop-shadow-lg">
+                {{ totalFactura | number: '1.2-2' }} €
+              </div>
+              <div class="stat-desc text-pink-100 text-lg font-medium mt-2">
+                ¡Incluye todos los impuestos!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Captcha y Envío -->
+      <div class="card bg-base-100 shadow-pink-lg mb-8 shine-effect animate-scale-in">
+        <div class="card-body">
+          <h2 class="card-title text-3xl mb-6 flex items-center gap-3">
+            <span class="text-5xl animate-pulse-soft">🔒</span>
+            <span>Verificación y Envío</span>
+          </h2>
+
+          <div
+            class="alert shadow-lg bg-gradient-to-r from-pink-100 to-pink-200 border-2 border-pink-300 mb-6 animate-slide-in"
+          >
+            <div class="flex items-center gap-3">
+              <span class="text-3xl animate-pulse-soft">🧮</span>
+              <div>
+                <h3 class="font-bold text-pink-800 text-lg">Resuelve el captcha</h3>
+                <div class="text-2xl font-black text-pink-600 mt-2">
+                  {{ captchaValue }} = <span class="text-pink-500">?</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-control max-w-xs mx-auto">
+            <label class="label">
+              <span class="label-text text-center w-full">🎯 Resultado del Captcha *</span>
+            </label>
+            <input
+              type="number"
+              formControlName="captcha"
+              placeholder="Escribe el resultado"
+              class="input input-bordered input-primary input-lg text-center font-bold text-2xl focus:input-primary focus:scale-105 transition-all"
+              [class.input-error]="isFieldInvalid('captcha')"
+            />
+            <label class="label" *ngIf="isFieldInvalid('captcha')">
+              <span class="label-text-alt text-error animate-pulse text-center w-full">{{
+                getErrorMessage('captcha')
+              }}</span>
+            </label>
+          </div>
+
+          <div class="divider my-8"></div>
+
+          <div class="card-actions justify-center gap-6 mt-6">
+            <button
+              type="button"
+              class="btn btn-outline btn-lg group hover:scale-105 transition-all"
+              (click)="resetearFormulario()"
+            >
+              <span class="group-hover:rotate-180 transition-transform text-2xl">🔄</span>
+              <span class="font-bold">Limpiar Formulario</span>
+            </button>
+            <button
+              type="submit"
+              class="btn btn-primary btn-lg shine-effect relative overflow-hidden group shadow-pink-lg"
+              [disabled]="facturaForm.invalid || lineasFactura.length === 0"
+            >
+              <span class="relative z-10 flex items-center gap-3 text-lg font-bold">
+                <span class="text-3xl group-hover:scale-125 transition-transform">💾</span>
+                <span>Guardar Factura</span>
+                <span class="text-3xl group-hover:scale-125 transition-transform">✨</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- Footer decorativo -->
+    <div class="text-center mt-12 mb-8 animate-fade-in">
+      <div class="flex justify-center gap-2 mb-4">
+        <span class="text-3xl animate-float">💝</span>
+        <span class="text-3xl animate-float" style="animation-delay: 0.2s">✨</span>
+        <span class="text-3xl animate-float" style="animation-delay: 0.4s">💖</span>
+        <span class="text-3xl animate-float" style="animation-delay: 0.6s">🌸</span>
+        <span class="text-3xl animate-float" style="animation-delay: 0.8s">💝</span>
+      </div>
+      <p class="text-pink-600 font-medium text-lg">Hecho con amor por Taller Vives 💖</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,345 @@
+/* Estilos mejorados para el componente factura - Ultra Rosita 💝✨ */
+
+.input-error {
+  border-color: #fb7185;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.animate-slide-in {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* Cards con efecto glassmorphism */
+.card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(236, 72, 153, 0.1);
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 25px 60px -15px rgba(236, 72, 153, 0.4);
+}
+
+/* Encabezados con gradiente */
+.card-title {
+  background: linear-gradient(135deg, #ec4899, #f472b6, #fb7185);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Tabla estilizada */
+.table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table thead tr {
+  background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+  color: #831843;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+}
+
+.table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: linear-gradient(90deg, #fdf2f8, #fce7f3);
+  transform: scale(1.01);
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.15);
+}
+
+/* Botones mejorados */
+.btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.6s,
+    height 0.6s;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(236, 72, 153, 0.4);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ec4899, #f472b6) !important;
+  color: white !important;
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #fb7185, #fda4af) !important;
+  color: white !important;
+}
+
+.btn-error {
+  background: linear-gradient(135deg, #f43f5e, #fb7185) !important;
+}
+
+.btn-outline {
+  border: 2px solid #ec4899 !important;
+  color: #ec4899 !important;
+  background: white !important;
+}
+
+.btn-outline:hover {
+  background: linear-gradient(135deg, #ec4899, #f472b6) !important;
+  color: white !important;
+}
+
+/* Stats mejorados */
+.stats {
+  transition: all 0.4s ease;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(white, white) padding-box,
+    linear-gradient(135deg, #fce7f3, #fbcfe8) border-box;
+}
+
+.stats:hover {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 0 20px 50px rgba(236, 72, 153, 0.3);
+}
+
+.stat-value {
+  font-weight: 800;
+  background: linear-gradient(135deg, #ec4899, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Inputs con estilo */
+.input,
+.select {
+  transition: all 0.3s ease;
+  border: 2px solid #fce7f3;
+  background: white;
+  position: relative;
+  z-index: 1;
+}
+
+.input:focus,
+.select:focus {
+  border-color: #f472b6;
+  box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.1);
+  outline: none;
+  z-index: 2;
+}
+
+.input-primary:focus {
+  border-color: #ec4899;
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.2);
+}
+
+/* Labels */
+.label-text {
+  color: #831843;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Alerts personalizados */
+.alert {
+  border-radius: 12px;
+  border: 2px solid rgba(236, 72, 153, 0.2);
+  background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+  animation: slideInRight 0.4s ease-out;
+}
+
+/* Divider */
+.divider {
+  border-color: #fbcfe8;
+  opacity: 0.5;
+}
+
+/* Form control groups */
+.form-control {
+  animation: fadeIn 0.3s ease-out;
+  animation-fill-mode: both;
+}
+
+.form-control:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.form-control:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.form-control:nth-child(3) {
+  animation-delay: 0.15s;
+}
+.form-control:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+/* Dropdown menu */
+.dropdown-content {
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(236, 72, 153, 0.2);
+  border: 1px solid #fce7f3;
+}
+
+/* Checkbox y radio personalizados */
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: #ec4899;
+}
+
+/* Tooltip personalizado */
+[data-tooltip]:hover::after {
+  background: linear-gradient(135deg, #ec4899, #f472b6);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+}
+
+/* Spinner de carga */
+.loading {
+  border-top-color: #ec4899;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Badge */
+.badge {
+  background: linear-gradient(135deg, #ec4899, #f472b6);
+  color: white;
+  font-weight: 600;
+  border: none;
+}
+
+/* Efecto de brillo en hover para elementos importantes */
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect:hover::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(45deg);
+  animation: shine 1.5s ease-in-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
